@@ -1,0 +1,144 @@
+WEBVTT
+
+1
+00:00:00.500 --> 00:00:02.810
+Welcome to TowerLens Intelligence.
+
+2
+00:00:02.860 --> 00:00:06.328
+It helps power companies look
+after their transmission lines.
+
+3
+00:00:06.780 --> 00:00:09.020
+A drone photographs every tower,
+
+4
+00:00:09.050 --> 00:00:14.045
+and the platform checks each part for
+problems, in normal and thermal images.
+
+5
+00:00:14.500 --> 00:00:18.243
+The network map shows every
+tower, coloured by its condition.
+
+6
+00:00:18.390 --> 00:00:23.380
+Filter it by survey date, by line, from
+source to substation, and by voltage.
+
+7
+00:00:23.430 --> 00:00:28.370
+Or open the table, with the worst towers
+first. Details opens the tower card.
+
+8
+00:00:28.420 --> 00:00:33.040
+Its tabs show an Overview, the Defects
+found, and the History of every survey.
+
+9
+00:00:33.090 --> 00:00:37.170
+Open inspection details to look
+at the tower, asset by asset.
+
+10
+00:00:37.220 --> 00:00:41.410
+In the asset navigator, choose the
+line, the tower, and the asset type.
+
+11
+00:00:41.460 --> 00:00:44.720
+Four asset types are
+inspected for every tower:
+
+12
+00:00:44.750 --> 00:00:47.632
+circuit, earthing peak,
+body, and line span.
+
+13
+00:00:47.880 --> 00:00:52.100
+First, the circuit: the conductors,
+and the insulators that hold them up.
+
+14
+00:00:52.150 --> 00:00:55.070
+Choose a circuit, and a phase: R, Y, or B.
+
+15
+00:00:55.120 --> 00:00:57.990
+Every part in the photo
+is found and labelled.
+
+16
+00:00:58.040 --> 00:01:02.514
+Open a close-up: this corona
+ring has twisted, a major defect.
+
+17
+00:01:02.820 --> 00:01:07.920
+Switch to thermal, and each part gets
+temperature readings, so hot spots stand out.
+
+18
+00:01:07.970 --> 00:01:11.619
+Summary counts every part on
+the phase, with its condition.
+
+19
+00:01:12.520 --> 00:01:15.640
+Second, the earthing peak,
+at the top of the tower.
+
+20
+00:01:15.670 --> 00:01:18.610
+It holds the earth wire that
+guards against lightning.
+
+21
+00:01:18.660 --> 00:01:22.432
+Its dampers and earthing wires
+are checked in every image.
+
+22
+00:01:23.330 --> 00:01:26.630
+Third, the body: the legs
+and steelwork of the tower.
+
+23
+00:01:26.680 --> 00:01:31.622
+The compass picks a side. Here, plants
+growing on a leg are flagged as minor.
+
+24
+00:01:32.520 --> 00:01:36.150
+Fourth, the line span: the
+conductors between two towers.
+
+25
+00:01:36.200 --> 00:01:41.360
+Each dot is a photo, placed by its distance
+along the span, with spacers found.
+
+26
+00:01:41.410 --> 00:01:45.510
+In thermal, every conductor is traced,
+with temperatures all along it.
+
+27
+00:01:45.560 --> 00:01:49.930
+Finally, Report puts all four
+assets into one PDF for the tower,
+
+28
+00:01:49.980 --> 00:01:53.039
+ending with what was found,
+and where, ready to share.
+
+29
+00:01:54.240 --> 00:01:57.764
+TowerLens Intelligence.
+Ask us for a live demo.
+

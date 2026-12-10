@@ -1,1 +1,13 @@
+# Claude Code local settings
 .claude
+
+# macOS and editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Personal originals and working files: GitHub Pages would publish them
+Photo/
+resume/

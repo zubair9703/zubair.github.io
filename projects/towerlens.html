@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TowerLens Intelligence: AI Inspection for Transmission Lines — Zubair Ahmed</title>
+<meta name="description" content="TowerLens Intelligence, a drone inspection platform for power transmission lines that I designed and built: the product and its interface, three YOLO detectors, telemetry geometry, and a PDF report for every tower.">
+<link rel="canonical" href="https://zubair9703.github.io/zubair.github.io/projects/towerlens.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Zubair Ahmed">
+<meta property="og:title" content="TowerLens Intelligence: AI Inspection for Transmission Lines — Zubair Ahmed">
+<meta property="og:description" content="A drone inspection platform for power transmission lines: product and interface design, three YOLO detectors, telemetry geometry, and a PDF report for every tower.">
+<meta property="og:url" content="https://zubair9703.github.io/zubair.github.io/projects/towerlens.html">
+<meta property="og:image" content="https://zubair9703.github.io/zubair.github.io/assets/img/tl-land-hero.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Karla:wght@300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/project.css">
+<link rel="stylesheet" href="../assets/css/towerlens.css">
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="mark" href="../index.html">ZUBAIR AHMED<span>.</span></a>
+    <span class="coords">Case study 08 · Drone inspection</span>
+    <nav class="nav" aria-label="Sections">
+      <a href="../index.html#portfolio">Work</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main" class="tl">
+
+<!-- ================= COVER ================= -->
+<section class="tl-hero">
+  <div class="wrap">
+    <a class="back" href="../index.html#portfolio">All work</a>
+
+    <div class="tl-cover">
+      <div class="tl-cover-copy">
+        <h1 class="tl-lockup">
+          <svg class="tl-logo" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+            <rect width="96" height="96" rx="24" fill="#1A5FB4"/>
+            <path d="M48 23 40.5 73M48 23l7.5 50M44 40.5h8M42.24 53h11.52M40.5 65.5h15M30.5 33h35M33 44.25h30M30.5 33v5M65.5 33v5M33 44.25v5M63 44.25v5" fill="none" stroke="#fff" stroke-width="4.25"/>
+          </svg>
+          <span class="tl-word"><span>TowerLens</span> <span>Intelligence</span></span>
+        </h1>
+        <div class="tl-bars" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <p class="tl-kicker">Visual and thermal drone surveys</p>
+        <p class="tl-title">AI inspection for transmission lines</p>
+        <p class="lede">
+          TowerLens finds each defect in the drone images and grades it, with the photo as proof,
+          then hands the maintenance team one report per tower. I designed the product and built it
+          end to end: the landing page and interface, the detection models, and the backend that
+          runs them.
+        </p>
+
+        <div class="tl-btns">
+          <a class="tl-btn tl-btn-solid" href="https://powerline.geokno.in/" target="_blank" rel="noopener">Open the live platform <span aria-hidden="true">↗</span></a>
+          <a class="tl-btn" href="#film"><span class="tl-play" aria-hidden="true"></span>Watch the 2-minute film</a>
+        </div>
+      </div>
+
+      <figure class="tl-cover-visual">
+        <img src="../assets/img/tl-hero-visual.jpg" alt="The TowerLens landing page visual: a drone photo of a tower with both circuits boxed and their R, Y and B phase points marked, a thermal close-up of the Phase R insulators with no hotspots, and finding cards for Circuit NW Phase R with no issue and a tower leg with vegetation flagged Minor" width="1200" height="1110" fetchpriority="high">
+      </figure>
+    </div>
+
+    <dl class="tl-facts">
+      <div><dt>Role</dt><dd>Product &amp; UI design, models, backend, deployment</dd></div>
+      <div><dt>Company</dt><dd>Geokno (GMR Group), since 2026</dd></div>
+      <div><dt>Inputs</dt><dd>Drone video, 20 MP stills, thermal images, DJI telemetry</dd></div>
+      <div><dt>Models</dt><dd>3 YOLO detectors and a vision-language check</dd></div>
+      <div><dt>Result</dt><dd>99.1% mAP@0.5 on phases, one PDF report per tower</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ================= 01 · PROBLEM ================= -->
+<section class="tl-sec" id="problem">
+  <div class="wrap">
+    <header class="tl-head">
+      <p class="eyebrow">01 · The problem</p>
+      <h2>What each inspection method covers</h2>
+      <p>
+        Five ways to inspect a power line, compared on crew safety, power cuts, visibility, thermal
+        scan and reporting. The comparison comes from my client pitch.
+      </p>
+    </header>
+
+    <div class="tl-methods">
+      <article class="tl-method">
+        <div class="tl-scene"><img src="../assets/img/tl-method-climb.svg" alt="Linemen climb each tower to check the parts up close." width="340" height="170" loading="lazy"></div>
+        <h3>Tower climb</h3>
+        <ul class="tl-checks">
+          <li>Crew safety <b class="no">No</b></li>
+          <li>No power cut <b class="part">Partly</b></li>
+          <li>Sees small parts <b class="yes">Yes</b></li>
+          <li>Thermal scan <b class="no">No</b></li>
+          <li>Severity report <b class="part">Partly</b></li>
+        </ul>
+        <p class="tl-score"><strong>1 of 5</strong> fully covered</p>
+        <p class="tl-pro">Hands-on check of parts</p>
+        <p class="tl-con">Slow, risky work at height</p>
+      </article>
+
+      <article class="tl-method">
+        <div class="tl-scene"><img src="../assets/img/tl-method-patrol.svg" alt="Linemen walk the route and look up through binoculars." width="340" height="170" loading="lazy"></div>
+        <h3>Foot patrol</h3>
+        <ul class="tl-checks">
+          <li>Crew safety <b class="yes">Yes</b></li>
+          <li>No power cut <b class="yes">Yes</b></li>
+          <li>Sees small parts <b class="no">No</b></li>
+          <li>Thermal scan <b class="part">Partly</b></li>
+          <li>Severity report <b class="no">No</b></li>
+        </ul>
+        <p class="tl-score"><strong>2 of 5</strong> fully covered</p>
+        <p class="tl-pro">Spots trees near the line</p>
+        <p class="tl-con">Can't see the tops of parts</p>
+      </article>
+
+      <article class="tl-method">
+        <div class="tl-scene"><img src="../assets/img/tl-method-heli.svg" alt="An aircrew flies the line and films it from the air." width="340" height="170" loading="lazy"></div>
+        <h3>Helicopter</h3>
+        <ul class="tl-checks">
+          <li>Crew safety <b class="part">Partly</b></li>
+          <li>No power cut <b class="yes">Yes</b></li>
+          <li>Sees small parts <b class="part">Partly</b></li>
+          <li>Thermal scan <b class="part">Partly</b></li>
+          <li>Severity report <b class="no">No</b></li>
+        </ul>
+        <p class="tl-score"><strong>1 of 5</strong> fully covered</p>
+        <p class="tl-pro">Covers long routes fast</p>
+        <p class="tl-con">Far away, high cost</p>
+      </article>
+
+      <article class="tl-method">
+        <div class="tl-scene"><img src="../assets/img/tl-method-drone.svg" alt="A pilot flies a drone close to each tower for photos." width="340" height="170" loading="lazy"></div>
+        <h3>Drone survey</h3>
+        <ul class="tl-checks">
+          <li>Crew safety <b class="yes">Yes</b></li>
+          <li>No power cut <b class="yes">Yes</b></li>
+          <li>Sees small parts <b class="yes">Yes</b></li>
+          <li>Thermal scan <b class="part">Partly</b></li>
+          <li>Severity report <b class="part">Partly</b></li>
+        </ul>
+        <p class="tl-score"><strong>3 of 5</strong> fully covered</p>
+        <p class="tl-pro">Close photos, line stays on</p>
+        <p class="tl-con">Photos checked by hand</p>
+      </article>
+
+      <article class="tl-method tl-us">
+        <div class="tl-scene"><img src="../assets/img/tl-method-towerlens.svg" alt="AI checks every part in drone photos and thermal images." width="340" height="170" loading="lazy"></div>
+        <h3>TowerLens</h3>
+        <ul class="tl-checks">
+          <li>Crew safety <b class="yes">Yes</b></li>
+          <li>No power cut <b class="yes">Yes</b></li>
+          <li>Sees small parts <b class="yes">Yes</b></li>
+          <li>Thermal scan <b class="yes">Yes</b></li>
+          <li>Severity report <b class="yes">Yes</b></li>
+        </ul>
+        <p class="tl-score"><strong>5 of 5</strong> fully covered</p>
+        <p class="tl-pro">Covers all five checks</p>
+        <p class="tl-pro">Same grading every time</p>
+      </article>
+    </div>
+
+    <div class="tl-split">
+      <div class="prose">
+        <p>
+          Drones solved access: nobody climbs, and the line stays energised. Reading the images is
+          still manual. Each tower comes back as a video, dozens of 20-megapixel stills and a
+          matching set of thermal images, and someone has to find each fitting in them, decide
+          whether it is defective, and say where on the tower it sits.
+        </p>
+        <p>
+          Saying where is the hardest of the three. A zoomed still shows an insulator string
+          against trees, and nothing in the picture says which circuit it hangs on or which of the
+          three phases it carries. A maintenance crew can't fix a defect it can't find on the tower.
+        </p>
+      </div>
+      <aside class="tl-role">
+        <h3>My role</h3>
+        <p>
+          I designed the product and its interface, wrote the client pitch, trained the detection
+          models, built the inspection backend that turns a drone survey into the report, and
+          deployed it.
+        </p>
+        <a href="https://powerline.geokno.in/" target="_blank" rel="noopener">powerline.geokno.in <span aria-hidden="true">↗</span></a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 · OVERVIEW ================= -->
+<section class="tl-sec tl-panel" id="overview">
+  <div class="wrap">
+    <header class="tl-head">
+      <p class="eyebrow">02 · Platform overview</p>
+      <h2>What TowerLens offers</h2>
+      <p>See where your towers are, the components AI detects, how hot they get, and the full report.</p>
+    </header>
+
+    <div class="tl-offers">
+      <article class="tl-offer">
+        <div class="tl-offer-img"><img src="../assets/img/tl-off-map.jpg" alt="Corridor map with towers coloured by condition and callouts for the ground each span crosses" loading="lazy" width="800" height="500"></div>
+        <div class="tl-offer-body">
+          <span class="tl-num">1</span>
+          <h3>Network map</h3>
+          <p>See every tower coloured by its condition. Filter by survey date, line and voltage.</p>
+        </div>
+      </article>
+      <article class="tl-offer">
+        <div class="tl-offer-img">
+          <img src="../assets/img/tl-off-visual.jpg" alt="Close-up drone photo of a corona ring sitting tilted at the end of an insulator string" loading="lazy" width="800" height="500">
+          <span class="tl-tag"><span>Corona ring</span><b class="sev major">!! Major</b></span>
+        </div>
+        <div class="tl-offer-body">
+          <span class="tl-num">2</span>
+          <h3>Visual inspection</h3>
+          <p>Every part in the drone photo is found, boxed and graded by severity.</p>
+        </div>
+      </article>
+      <article class="tl-offer">
+        <div class="tl-offer-img"><img src="../assets/img/tl-off-thermal.jpg" alt="Thermal image of a tower crossarm with the insulator string boxed and labelled" loading="lazy" width="800" height="500"></div>
+        <div class="tl-offer-body">
+          <span class="tl-num">3</span>
+          <h3>Thermal inspection</h3>
+          <p>Each part and conductor gets temperature readings on one colour scale.</p>
+        </div>
+      </article>
+      <article class="tl-offer">
+        <div class="tl-offer-img"><img src="../assets/img/tl-off-report.jpg" alt="Stacked pages of a tower inspection report: issue index, an image page and the cover" loading="lazy" width="800" height="500"></div>
+        <div class="tl-offer-body">
+          <span class="tl-num">4</span>
+          <h3>Tower inspection report</h3>
+          <p>One PDF per tower, with its condition and what to act on.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 · FILM ================= -->
+<section class="tl-sec" id="film">
+  <div class="wrap">
+    <header class="tl-head">
+      <p class="eyebrow">03 · Product walkthrough</p>
+      <h2>See TowerLens in two minutes</h2>
+      <p>A short tour of the platform, from the network map to the tower report.</p>
+    </header>
+
+    <div class="tl-film">
+      <figure class="film">
+        <video controls preload="none" playsinline width="1280" height="720" poster="../assets/img/tl-film-poster.jpg">
+          <source src="../assets/video/tl-film.mp4" type="video/mp4">
+          <track kind="captions" src="../assets/video/tl-film.en.vtt" srclang="en" label="English" default>
+          <a href="../assets/video/tl-film.mp4">Download the TowerLens film (MP4, 2 minutes)</a>
+        </video>
+      </figure>
+
+      <aside class="tl-chapters">
+        <p class="tl-chapters-h">In this video <span>2:00</span></p>
+        <ol>
+          <li><a href="#film" data-t="14.5"><time>0:14</time><span><strong>Network map</strong>Every tower coloured by its condition; filter by survey, line and voltage.</span></a></li>
+          <li><a href="#film" data-t="33.1"><time>0:33</time><span><strong>Asset by asset</strong>Circuit, earthing peak, body and line span, each in turn.</span></a></li>
+          <li><a href="#film" data-t="55.1"><time>0:55</time><span><strong>Findings</strong>Every part found, labelled and graded, in normal and thermal images.</span></a></li>
+          <li><a href="#film" data-t="105.6"><time>1:45</time><span><strong>Tower report</strong>One PDF for the whole tower, ready to download or share.</span></a></li>
+        </ol>
+        <p class="film-note">Captions on. Tower coordinates and drone stamps are blurred.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 · PRODUCT DESIGN ================= -->
+<section class="tl-sec tl-panel" id="design">
+  <div class="wrap">
+    <header class="tl-head">
+      <p class="eyebrow">04 · Product design</p>
+      <h2>Each screen answers one question</h2>
+      <p>
+        A line engineer arrives with one question: which tower needs attention, and what exactly is
+        wrong with it. Every screen answers one step of that, from the whole network down to a
+        single cotter pin, and the same five condition colours carry through all of them.
+      </p>
+    </header>
+
+    <ul class="tl-conds" aria-label="Tower condition colours">
+      <li><span class="sev-ic crit" aria-hidden="true">✕</span><span><strong>Critical</strong>Risk of failure or outage · 9 defect types</span></li>
+      <li><span class="sev-ic major" aria-hidden="true">!!</span><span><strong>Major</strong>Damage that will get worse · 8 defect types</span></li>
+      <li><span class="sev-ic minor" aria-hidden="true">!</span><span><strong>Minor</strong>Early signs to watch · 10 defect types</span></li>
+      <li><span class="sev-ic normal" aria-hidden="true">✓</span><span><strong>Normal</strong>No defect found</span></li>
+      <li><span class="sev-ic none" aria-hidden="true">–</span><span><strong>Not inspected</strong>No images yet</span></li>
+    </ul>
+
+    <p class="tl-sub">The landing page</p>
+    <a class="browser zoom" href="../assets/img/tl-land-hero.jpg">
+      <div class="browser-bar"><i></i><i></i><i></i><span>powerline.geokno.in</span></div>
+      <img src="../assets/img/tl-land-hero.jpg" alt="TowerLens Intelligence landing page: the headline 'Plan, inspect and report every tower on the line' beside a drone photo of a tower with RGB, thermal and tower-body finding cards" loading="lazy" width="1600" height="900">
+    </a>
+    <a class="crop zoom tl-gap" href="../assets/img/tl-land-map.jpg">
+      <img src="../assets/img/tl-land-map.jpg" alt="Illustrated corridor map from the landing page: a line from source to substation with ten towers coloured by condition, a condition legend, and callouts for hilly terrain, farmland, village, forest and river-crossing risks" loading="lazy" width="1600" height="772">
+    </a>
+    <div class="land-grid">
+      <a class="crop zoom" href="../assets/img/tl-land-severity.jpg">
+        <img src="../assets/img/tl-land-severity.jpg" alt="Landing page section 'Every defect gets a severity, every severity a next step' with Critical, Major and Minor cards and the next step for each" loading="lazy" width="1280" height="560">
+      </a>
+      <a class="crop zoom" href="../assets/img/tl-land-report.jpg">
+        <img src="../assets/img/tl-land-report.jpg" alt="Landing page section 'A PDF report for every tower, alongside the interactive view' with stacked report pages and a list of what the report holds" loading="lazy" width="1280" height="560">
+      </a>
+    </div>
+
+    <p class="tl-sub">The inspection app</p>
+    <div class="shots">
+      <figure class="shot">
+        <a class="browser zoom" href="../assets/img/tl-app-map.jpg">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Network map</span></div>
+          <img src="../assets/img/tl-app-map.jpg" alt="Network map with the transmission line drawn across a power-grid layer, towers coloured by condition, a substation marker and the condition legend" loading="lazy" width="1600" height="900">
+        </a>
+        <figcaption><b>1</b><span><strong>Network map.</strong> Every tower on the line, coloured by its condition, over a power-grid layer. Three filters in the top bar narrow it to one survey date, one line from source to substation, or one voltage.</span></figcaption>
+      </figure>
+
+      <figure class="shot">
+        <a class="browser zoom" href="../assets/img/tl-app-table.jpg">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Table · tower card</span></div>
+          <img src="../assets/img/tl-app-table.jpg" alt="Table view of 96 towers sorted worst first, with condition badges, and a tower card open on the right showing a Major condition with 2 major and 4 minor defects" loading="lazy" width="1600" height="900">
+        </a>
+        <figcaption><b>2</b><span><strong>Worst first.</strong> The same towers as a table, sorted by condition. Details opens the tower card: its overview, the defects found and the history of every survey.</span></figcaption>
+      </figure>
+
+      <div class="tl-assets-wrap">
+        <p class="tl-assets-h"><strong>Four assets on each tower.</strong> Each inspection is split into four assets, so you can go through a tower one asset at a time.</p>
+        <ol class="tl-assets">
+          <li><span class="tl-num">1</span><strong>Circuit</strong>The R, Y and B phases on each side.</li>
+          <li><span class="tl-num">2</span><strong>Earthing peak</strong>The tower top with the earth wire.</li>
+          <li><span class="tl-num">3</span><strong>Body</strong>The lattice body and its four legs.</li>
+          <li><span class="tl-num">4</span><strong>Line span</strong>The conductors to the next tower.</li>
+        </ol>
+      </div>
+
+      <figure class="shot">
+        <a class="browser zoom" href="../assets/img/tl-app-circuit.jpg">
+          <div class="browser-bar"><i></i><i></i><i></i><span>Circuit · phase inspection</span></div>
+          <img src="../assets/img/tl-app-circuit.jpg" alt="Inspection view with the asset navigator on the left, the tower image with its R, Y and B phase points in the middle, and the phase photo with boxed parts and a twisted corona ring flagged Major on the right" loading="lazy" width="1600" height="900">
+        </a>
+        <figcaption><b>3</b><span><strong>From the tower to the part.</strong> The asset navigator walks line, tower, asset, circuit and phase. The tower image shows where the selected phase hangs; the photo beside it has every part boxed, with the twisted corona ring raised as Major and cropped below.</span></figcaption>
+      </figure>
+
+      <div class="shots shots-2">
+        <figure class="shot">
+          <a class="browser zoom" href="../assets/img/tl-app-thermal.jpg">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Thermal</span></div>
+            <img src="../assets/img/tl-app-thermal.jpg" alt="The same phase in thermal view, with the insulator boxed on the thermal image and temperature readings marked at its two ends in the close-up" loading="lazy" width="1600" height="900">
+          </a>
+          <figcaption><b>4</b><span><strong>One toggle to thermal.</strong> The same part on one colour scale, with readings at marked points.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="browser zoom" href="../assets/img/tl-app-summary.jpg">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Phase summary</span></div>
+            <img src="../assets/img/tl-app-summary.jpg" alt="Phase summary panel listing insulators, conductors, corona rings, arcing horns and cotter pins with counts and a Normal or Major condition for each" loading="lazy" width="1600" height="900">
+          </a>
+          <figcaption><b>5</b><span><strong>Every part, with its condition.</strong> Counted for the phase across visual and thermal images.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="browser zoom" href="../assets/img/tl-app-earth.jpg">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Earthing peak</span></div>
+            <img src="../assets/img/tl-app-earth.jpg" alt="Earthing peak inspection with both peaks marked on the tower image and the vibration dampers and earthing wires boxed in the photo" loading="lazy" width="1600" height="900">
+          </a>
+          <figcaption><b>6</b><span><strong>Earthing peaks.</strong> Each peak picked on the tower, with its dampers and earth wire checked.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="browser zoom" href="../assets/img/tl-app-body.jpg">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Tower body</span></div>
+            <img src="../assets/img/tl-app-body.jpg" alt="Tower body inspection of the south-west leg with vegetation boxed and flagged Minor, and a compass rose for picking which side of the tower to view" loading="lazy" width="1600" height="900">
+          </a>
+          <figcaption><b>7</b><span><strong>Tower body.</strong> A compass picks the leg; plants on it are boxed and flagged Minor.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="browser zoom" href="../assets/img/tl-app-span.jpg">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Line span</span></div>
+            <img src="../assets/img/tl-app-span.jpg" alt="Line span view with every photo placed as a dot by its distance from the tower, the spacers found along the span, and the selected photo with a spacer boxed" loading="lazy" width="1600" height="900">
+          </a>
+          <figcaption><b>8</b><span><strong>Along the span.</strong> Every photo placed by its distance from the tower, with the spacers it shows.</span></figcaption>
+        </figure>
+        <figure class="shot">
+          <a class="browser zoom" href="../assets/img/tl-app-span-thermal.jpg">
+            <div class="browser-bar"><i></i><i></i><i></i><span>Line span · thermal</span></div>
+            <img src="../assets/img/tl-app-span-thermal.jpg" alt="Thermal image of a span with twelve conductor readings marked along the wires and a close-up for each conductor" loading="lazy" width="1600" height="900">
+          </a>
+          <figcaption><b>9</b><span><strong>Temperatures along every conductor.</strong> Readings numbered from the top, with a close-up of each.</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 · REPORT ================= -->
+<section class="tl-sec" id="report">
+  <div class="wrap">
+    <header class="tl-head">
+      <p class="eyebrow">05 · Tower inspection report</p>
+      <h2>One PDF report for each tower</h2>
+      <p>
+        The backend writes one PDF per tower from the inspection document, so the maintenance team
+        can act without opening the app. It holds the condition of every phase and span, a
+        severity legend, the issues ranked, and a page for every image with its boxes, close-ups
+        and findings. For the tower below that came to 148 pages, from 66 visual and 60 thermal
+        images.
+      </p>
+    </header>
+
+    <div class="pages">
+      <figure class="page">
+        <a class="zoom" href="../assets/img/tl-rep-cover.jpg"><img src="../assets/img/tl-rep-cover.jpg" alt="Report cover: Powerline Tower Inspection Report for a 400 kV tower, with tower details and a whole-tower image" loading="lazy" width="1100" height="1556"></a>
+        <figcaption><b>Cover</b>Tower, line and survey</figcaption>
+      </figure>
+      <figure class="page">
+        <a class="zoom" href="../assets/img/tl-rep-summary.jpg"><img src="../assets/img/tl-rep-summary.jpg" alt="Report summary page: defects found by severity, components seen, tower body and line span results" loading="lazy" width="1100" height="1556"></a>
+        <figcaption><b>Summary</b>What was found, in numbers</figcaption>
+      </figure>
+      <figure class="page">
+        <a class="zoom" href="../assets/img/tl-rep-index.jpg"><img src="../assets/img/tl-rep-index.jpg" alt="Issue index page: six issues listed by circuit and phase with severity, image file, capture distance and page" loading="lazy" width="1100" height="1556"></a>
+        <figcaption><b>Issue index</b>Ranked, each linked to its page</figcaption>
+      </figure>
+      <figure class="page">
+        <a class="zoom" href="../assets/img/tl-rep-image.jpg"><img src="../assets/img/tl-rep-image.jpg" alt="Image page: a phase photo with parts boxed and a twisted corona ring circled as issue 1, its finding graded Major, and close-ups of each part" loading="lazy" width="1100" height="1556"></a>
+        <figcaption><b>Image page</b>Boxes, finding and close-ups</figcaption>
+      </figure>
+      <figure class="page">
+        <a class="zoom" href="../assets/img/tl-rep-thermal.jpg"><img src="../assets/img/tl-rep-thermal.jpg" alt="Thermal image page of a line span with twelve conductor readings marked and a close-up for each conductor" loading="lazy" width="1100" height="1556"></a>
+        <figcaption><b>Thermal page</b>Readings at marked points</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 · ENGINEERING ================= -->
+<section class="tl-sec tl-panel tl-eng" id="engineering">
+  <div class="wrap">
+    <header class="tl-head">
+      <p class="eyebrow">06 · Engineering</p>
+      <h2>How a drone survey becomes a report</h2>
+      <p>
+        The backend takes the dataset of one tower: a video of the tower, one image of the whole
+        structure, and the zoomed stills. It returns a single inspection document that says what
+        was found and where, and the PDF report built from it.
+      </p>
+    </header>
+
+    <ol class="tl-flow">
+      <li><span class="tl-num">1</span>Ingest the dataset and parse its drone telemetry</li>
+      <li><span class="tl-num">2</span>Detect and track the tower</li>
+      <li><span class="tl-num">3</span>Detect circuits and their R, Y, B phase points</li>
+      <li><span class="tl-num">4</span>Detect components on each zoomed still</li>
+      <li><span class="tl-num">5</span>Assign every still to its place on the tower</li>
+      <li><span class="tl-num">6</span>Write the inspection document and the PDF report</li>
+    </ol>
+
+    <div class="prose">
+      <h3>Three detectors in two stages</h3>
+      <p>
+        All three models are Ultralytics YOLO networks that I trained on annotated survey imagery.
+        The first finds the tower in the video and in the whole-tower image. The second is a pose
+        model keyed off the tower boxes: it finds each circuit and predicts three keypoints for
+        its R, Y and B phases. Both run with BoT-SORT tracking, so a tower or circuit keeps the
+        same ID from frame to frame through a clip. The third model works on the zoomed stills and
+        detects ten component classes, including missing cotter pins.
+      </p>
+    </div>
+
+    <figure class="plate">
+      <div class="plate-mount">
+        <img src="../assets/img/tl-detect.jpg" alt="Drone photograph of one phase of a transmission tower with the conductors, arcing horns, corona rings and insulator string boxed and labelled, and a twisted corona ring circled as issue 1" loading="lazy" width="1600" height="1077">
+      </div>
+      <figcaption><b>Fig. 1</b><span>One zoomed still of a phase. The conductors, arcing horns, corona rings and insulator string are boxed and counted, and the twisted corona ring at the conductor end is raised as a Major issue.</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <h3>A vision-language second pass</h3>
+      <p>
+        A detector alone misses small fittings, so the component stage has two passes. The
+        detector proposes boxes. A vision-language model then looks at an overview of the image,
+        may ask for up to two close-up crops, corrects the boxes and adds what the detector
+        missed. Plain code validates the final list against the class ontology and the image
+        bounds. Both lists are stored side by side, so the difference between them is a running
+        quality signal and a source of new training data. Each vision-language stage has its own
+        setting and is off by default.
+      </p>
+    </div>
+
+    <figure class="plate">
+      <div class="plate-mount">
+        <img src="../assets/img/tl-parts.jpg" alt="Grid of ten close-up crops, one per part type: insulator, corona ring, arcing horn, cotter pin, jumper cable, conductor, spacer, earthing wire, vibration damper and PG clamp" loading="lazy" width="1600" height="476">
+      </div>
+      <figcaption><b>Fig. 2</b><span>Ten of the part types the platform recognises, cropped from drone survey images. They run from fittings at the crossarm to hardware along the wires.</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <h3>Which phase is this photograph?</h3>
+      <p>
+        I placed each photograph with geometry on the drone's telemetry instead of training
+        another model.
+      </p>
+      <ul>
+        <li>DJI writes one protobuf metadata sample per video frame and publishes no schema for it. I worked out the field layout for two camera payloads on real clips and checked the fields against the EXIF and XMP of stills from the same flight. The velocity fields, for example, correlate at r = 0.999 with the velocity derived from consecutive GPS positions.</li>
+        <li>Circuits are named by compass side. In the video, each phase keypoint is projected along its camera ray onto a horizontal plane. The bearing from the tower's centre to a circuit gives its compass sector, and a tracked circuit takes the one sector its frames agree on.</li>
+        <li>Stills are placed with the laser rangefinder. Each still's rangefinder hit is a point in space, and the tower stands where those hits cluster. The side a still looks at comes from where its hit lands, and the phase from the hit's altitude against the three heights where insulators and corona rings concentrate. A still aimed above the top phase shows an earth peak, and one aimed below the bottom phase shows the tower body.</li>
+        <li>If a still's evidence is missing or unclear, it stays unassigned and the reason is recorded.</li>
+      </ul>
+
+      <h3>Thermal readings</h3>
+      <p>
+        Temperatures come from the camera's own radiometric data. A separate tool decodes the DJI
+        thermal images with the DJI Thermal SDK and stores the readings beside the dataset, and
+        the platform shows them per part and along the span. In one span survey, 26 thermal
+        images gave 329 conductor readings.
+      </p>
+
+      <h3>Orchestration and serving</h3>
+      <ul>
+        <li>Temporal runs one workflow per dataset, which starts a child workflow per media file, so every video and still has its own history, timeouts and retries. One file failing does not stop the others, and a failed inspection can be sent again: only the files that did not finish are rerun.</li>
+        <li>Workflows only sequence steps. File access, database writes and model inference all run in activities, which keeps the workflow code deterministic.</li>
+        <li>A FastAPI trigger-and-poll API starts an inspection, and per-file endpoints return detections, circuits and phases, earth peaks, components and telemetry.</li>
+        <li>PostgreSQL, through SQLAlchemy and Alembic, stores inspections, media, telemetry and detections behind a model, repository and service split.</li>
+        <li>Each model pass decodes the media itself and streams per-frame results to JSON Lines, so a full clip never sits in memory.</li>
+        <li>One Docker image runs the API and the worker, with optional NVIDIA GPU passthrough. The inference device falls back from CUDA to Apple MPS to CPU, and an environment check must pass before the backend starts.</li>
+        <li>For the report, Pillow draws the marked images, Jinja2 fills the page template and headless Chrome prints the PDF. Severity comes from a table file, so a utility can change how a defect is graded without a code change.</li>
+      </ul>
+
+      <h2>Results</h2>
+      <p>The three models, evaluated on their validation sets:</p>
+      <div class="tl-scroll">
+      <table class="dtable">
+        <thead><tr><th>Model</th><th>Precision</th><th>Recall</th><th>mAP@0.5</th></tr></thead>
+        <tbody>
+          <tr><td>Tower detection</td><td class="num">91.9%</td><td class="num">92.4%</td><td class="num">97.1%</td></tr>
+          <tr><td>Circuit &amp; phase detection</td><td class="num">97.1%</td><td class="num">97.6%</td><td class="num">99.1%</td></tr>
+          <tr><td>Component detection<br>10 classes</td><td class="num">93.9%</td><td class="num">71.3%</td><td class="num">78.8%</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>
+        Component recall is the weakest number: the detector is precise but misses small
+        fittings, which is what the second pass is for.
+      </p>
+
+      <p>Throughput, benchmarked on images from a 400 kV line with a single GPU:</p>
+      <table class="dtable">
+        <thead><tr><th>Measure</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><td>Tower and phase inference</td><td>10 ms per 1920 × 1080 video frame, each model</td></tr>
+          <tr><td>Component inference</td><td>44 ms per 5184 × 3888 still</td></tr>
+          <tr><td>Peak GPU memory</td><td>About 1.2 GB with all three models loaded</td></tr>
+          <tr><td>Full processing</td><td>51 seconds per image, including verification and saving the results</td></tr>
+          <tr><td>End to end</td><td>About 70 images an hour and 73 minutes per tower, with a 100% processing success rate</td></tr>
+        </tbody>
+      </table>
+      <p>
+        Model inference is under 0.1% of the time spent on an image. Almost all of it goes to the
+        verification pass.
+      </p>
+
+      <h3>Limits</h3>
+      <ul>
+        <li>Image assignment holds for circuits whose phases hang in one line. A circuit whose phases form a triangle is recognised and its stills are left unassigned.</li>
+        <li>The accuracy figures are from validation sets. Accuracy on a new utility's own lines has to be measured on a fixed test set after installation.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="wrap p-next">
+  <a href="store-location-intelligence.html">← Store Location Intelligence</a>
+  <a href="../index.html#portfolio">All work →</a>
+</div>
+
+</main>
+
+<footer class="foot">
+  <span>© <span data-year>2026</span> Zubair Ahmed · Bengaluru, India</span>
+  <span><a href="mailto:zubahme97@gmail.com" style="color:inherit">zubahme97@gmail.com</a></span>
+</footer>
+
+<script src="../assets/js/alt.js"></script>
+<script src="../assets/js/towerlens.js"></script>
+</body>
+</html>

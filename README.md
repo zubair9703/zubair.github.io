@@ -15,7 +15,8 @@ so it can be dropped straight onto GitHub Pages.
 │   ├── shrimp-index.html           # spectral index research
 │   ├── siras-ewis.html             # early warning system
 │   ├── palm-tree.html              # rule-based palm classification & acreage
-│   └── store-location-intelligence.html  # retail site selection, Random Forest
+│   ├── store-location-intelligence.html  # retail site selection, Random Forest
+│   └── towerlens.html              # drone inspection of transmission lines
 ├── assets/
 │   ├── css/alt.css                 # homepage
 │   ├── css/project.css             # case study pages
