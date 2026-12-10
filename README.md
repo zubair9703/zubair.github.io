@@ -30,14 +30,13 @@ so it can be dropped straight onto GitHub Pages.
 
 ## Where it is published
 
-Live at **https://zubair9703.github.io/zubair.github.io/** — the repo is named
-`zubair.github.io`, which is *not* the `<username>.github.io` form, so Pages serves it
-from a subpath rather than the root domain.
+Live at **https://zubairahmed.info/**, the custom domain named in the `CNAME` file at the
+repo root. The old Pages address, `https://zubair9703.github.io/zubair.github.io/`,
+redirects there.
 
-Renaming the repo to `zubair9703.github.io` would move the site to
-`https://zubair9703.github.io/`. If you do that, the absolute URLs in the `<head>` of
-every page (`canonical`, `og:url`, `og:image`) must be updated to match — they have to
-be absolute for link previews to work, so they cannot be made relative.
+The absolute URLs in the `<head>` of every page (`canonical`, `og:url`, `og:image`) use
+the custom domain. They have to be absolute for link previews to work, so if the domain
+ever changes, update them on every page to match.
 
 ## Publishing from scratch
 
@@ -67,10 +66,13 @@ Pages redeploys on every push to `main`.
 ## Custom domain (optional)
 
 Buy a domain, add a file named `CNAME` at the repo root containing just the domain
-(`zubairahmed.com`, no `https://`), then point the domain's DNS at GitHub:
+(`zubairahmed.info`, no `https://`), then point the domain's DNS at GitHub:
 
 - Four `A` records on the apex: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 - One `CNAME` record on `www` → `zubair9703.github.io`
+- No other `A` records on the apex. Registrars often add parking or forwarding records by
+  default; while they exist, some visitors land on the registrar's page and GitHub cannot
+  issue the HTTPS certificate.
 
 Then set the domain under Settings → Pages and tick **Enforce HTTPS** once the certificate is issued.
 
